@@ -1,0 +1,30 @@
+{
+  "name": "schooltrack",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/index.js",
+    "reset-db": "node -e \"for (const f of ['','-wal','-shm']) require('fs').rmSync('server/data/schooltrack.db'+f,{force:true}); require('fs').rmSync('server/data/uploads',{recursive:true,force:true}); console.log('Database removed - demo data will be recreated on next start.')\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^0.460.0",
+    "mongoose": "^8.24.12",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
