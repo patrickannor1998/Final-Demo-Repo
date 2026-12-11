@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "dev": "npm --prefix schooltrack run dev"
+    "dev": "npm --prefix schooltrack run dev",
+    "build": "npm --prefix schooltrack run build"
   }
 }

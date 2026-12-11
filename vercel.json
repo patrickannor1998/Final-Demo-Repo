@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix schooltrack ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "schooltrack/dist",
+  "trailingSlash": false,
+  "functions": {
+    "api/index.js": { "maxDuration": 30 }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api" },
+    { "source": "/admission/:path+", "destination": "/admission/index.html" },
+    { "source": "/login/:path+", "destination": "/login/index.html" },
+    { "source": "/register/:path+", "destination": "/register/index.html" },
+    { "source": "/portal/:path+", "destination": "/portal/index.html" },
+    { "source": "/privacy/:path+", "destination": "/privacy/index.html" },
+    { "source": "/terms/:path+", "destination": "/terms/index.html" }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}
